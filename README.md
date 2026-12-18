@@ -12,3 +12,15 @@
 ## Hosting
 
 Live at https://zakat.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh`.
+
+## Run locally
+
+No build step — plain HTML/CSS/ES modules. Serve the folder over HTTP (service workers need it):
+
+```bash
+python3 -m http.server 8080   # then open http://localhost:8080
+```
+
+## Deploy
+
+`scripts/deploy_elwazir.sh` publishes the static files to https://zakat.elwazir.org/.

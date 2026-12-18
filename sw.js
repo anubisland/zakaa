@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anubisland-zakaa-v4';
+const CACHE_NAME = 'anubisland-zakaa-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
+        .catch(() => cached || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined));
       return cached || networked;
     })
   );
