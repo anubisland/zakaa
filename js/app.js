@@ -185,8 +185,8 @@ function renderMultiCurrencyRows() {
     return `
       <div class="mc-row" data-mc-idx="${idx}">
         <select class="mc-code">${options}</select>
-        <input type="number" class="mc-amount" min="0" step="any" placeholder="0" value="${entry.amount}" />
-        <button type="button" class="btn-remove-mc" title="Remove">×</button>
+        <input type="number" class="mc-amount" min="0" step="any" placeholder="0" value="${String(entry.amount ?? '').replace(/[^0-9.eE+-]/g, '')}" />
+        <button type="button" class="btn-remove-mc" title="Remove" aria-label="Remove">×</button>
       </div>
     `;
   }).join('');
